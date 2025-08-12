@@ -4,11 +4,12 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:TechnicalAxos_ValeriaSoto"
-    Title="TechnicalAxos_ValeriaSoto">
+    xmlns:views="clr-namespace:TechnicalAxos_ValeriaSoto.Views"
+    FlyoutBehavior="Disabled"
+    Title="Technical Axos Valeria Soto">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
+    <TabBar>
+        <ShellContent Title="Picture" ContentTemplate="{DataTemplate views:PicturePage}" Route="picture"/>
+        <ShellContent Title="Countries" ContentTemplate="{DataTemplate views:CountriesPage}" Route="countries"/>
+    </TabBar>
 </Shell>
