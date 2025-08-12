@@ -9,31 +9,31 @@ namespace TechnicalAxos_ValeriaSoto.Models
 {
     public class Country
     {
-        public Flags flags { get; set; }
-        public Name name { get; set; }
-        public List<string> capital { get; set; }
+        public Flags flags { get; set; } = new Flags();
+        public required Name name { get; set; } 
+        public List<string> capital { get; set; } = new List<string>();
     }
     public class Flags
     {
-        public string png { get; set; }
-        public string svg { get; set; }
-        public string alt { get; set; }
+        public string png { get; set; } = string.Empty;
+        public string svg { get; set; } = string.Empty;
+        public string alt { get; set; } = string.Empty;
     }
     public class Name
     {
-        public string common { get; set; }
-        public string official { get; set; }
-        public NativeName nativeName { get; set; }
+        public required string common { get; set; } 
+        public string official { get; set; } = string.Empty;
+        public NativeName nativeName { get; set; } = new NativeName();
     }
 
     public class NativeName
     {
-        public Ron ron { get; set; }
+        public Ron ron { get; set; } = new Ron();
     }
 
     public class Ron
     {
-        public string official { get; set; }
-        public string common { get; set; }
+        public string official { get; set; } = string.Empty;
+        public string common { get; set; } = string.Empty;
     }
 }
