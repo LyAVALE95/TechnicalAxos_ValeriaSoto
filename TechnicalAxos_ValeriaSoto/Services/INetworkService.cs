@@ -9,6 +9,6 @@ namespace TechnicalAxos_ValeriaSoto.Services
     interface INetworkService
     {
         event EventHandler<bool> ConnectivityChanged;
-        bool IsConnected { get; };
+        bool IsConnected { get; }
     }
 }
