@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace TechnicalAxos_ValeriaSoto.Services
 {
-    interface INetworkService
+    public interface INetworkService
     {
         event EventHandler<bool> ConnectivityChanged;
         bool IsConnected { get; }

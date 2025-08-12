@@ -12,7 +12,7 @@ using static System.Net.WebRequestMethods;
 
 namespace TechnicalAxos_ValeriaSoto.Services
 {
-    internal class CountryService : ICountryService
+    public class CountryService : ICountryService
     {
         #region Properties
         private readonly HttpClient _httpClient = new HttpClient();
