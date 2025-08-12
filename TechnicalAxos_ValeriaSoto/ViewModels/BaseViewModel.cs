@@ -9,7 +9,7 @@ using TechnicalAxos_ValeriaSoto.Services;
 
 namespace TechnicalAxos_ValeriaSoto.ViewModels
 {
-    internal class BaseViewModel:INotifyPropertyChanged
+    public class BaseViewModel:INotifyPropertyChanged
     {
         public BaseViewModel(INetworkService networkService)
         {
@@ -54,6 +54,10 @@ namespace TechnicalAxos_ValeriaSoto.ViewModels
                 OnPropertyChanged();
             }
         }
+
+        public string IsConnectedLabel => IsConnected? "Connected" : "Please connect to Internet";
+
+        public string ConnectedBackColor => IsConnected ? "#BACC81" : "#CC9381";
         #endregion
 
         #region Methods

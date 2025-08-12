@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace TechnicalAxos_ValeriaSoto.Services
 {
-    interface IPicturePickerService
+    public interface IPicturePickerService
     {
         Task<ImageSource> PickImageFromGalleryAsync();
     }
