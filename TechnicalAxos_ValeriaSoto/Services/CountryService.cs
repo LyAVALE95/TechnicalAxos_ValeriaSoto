@@ -17,7 +17,7 @@ namespace TechnicalAxos_ValeriaSoto.Services
         #region Properties
         private readonly HttpClient _httpClient = new HttpClient();
         private Lazy<Task<IEnumerable<Country>>> _lazyCountries;
-        private static string URLBase => "https://restcountries.com/v3.1/all?fields=name,capital,flags";
+        private static string URLBase => "https://restcountries.com/v3.1/all?fields=name";
         #endregion
 
         #region Methods
@@ -32,9 +32,9 @@ namespace TechnicalAxos_ValeriaSoto.Services
             var _listCountries = new List<Country>();
             try
             {
-                var response = await _httpClient.GetStringAsync(URLBase);                
+                var response = await _httpClient.GetStringAsync(URLBase); 
                 IEnumerable<Country> models = JsonConvert.DeserializeObject<IEnumerable<Country>>(response);
-                return _listCountries;
+                return models;
             }
             catch
             {

@@ -55,7 +55,9 @@ namespace TechnicalAxos_ValeriaSoto.ViewModels
             }
         }
 
-        public string IsConnectedLabel => _isConnected ? "Connected" : "Please connect to Internet";
+        public string IsConnectedLabel => IsConnected? "Connected" : "Please connect to Internet";
+
+        public string ConnectedBackColor => IsConnected ? "#BACC81" : "#CC9381";
         #endregion
 
         #region Methods

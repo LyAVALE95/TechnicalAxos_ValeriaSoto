@@ -9,9 +9,9 @@
             Text="Picture Exercise"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
-        
-        <Grid ColumnDefinitions="*,*" RowDefinitions="*" BackgroundColor="CornflowerBlue" Padding="10">
-        <Label Text="{Binding PackageName}" FontAttributes="Bold" HorizontalTextAlignment="Center" Grid.Row="0" Grid.Column="0"/>
+
+        <Grid ColumnDefinitions="*,*" RowDefinitions="*" BackgroundColor="{Binding ConnectedBackColor}" Padding="10">
+            <Label Text="{Binding PackageName}" FontAttributes="Bold" HorizontalTextAlignment="Center" Grid.Row="0" Grid.Column="0" />
             <Label Text="{Binding IsConnectedLabel}" HorizontalTextAlignment="Center"  Grid.Row="0" Grid.Column="1"/>
         </Grid>
 

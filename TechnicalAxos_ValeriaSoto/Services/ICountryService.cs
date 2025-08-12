@@ -7,7 +7,7 @@ using TechnicalAxos_ValeriaSoto.Models;
 
 namespace TechnicalAxos_ValeriaSoto.Services
 {
-    interface ICountryService
+    public interface ICountryService
     {
         Task<IEnumerable<Country>> GetCountriesAll();
     }
