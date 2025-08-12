@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace TechnicalAxos_ValeriaSoto.Models
 {
-    internal class Picture
+    public class Picture
     {
+        public string url { get; set; }
+        public ImageSource ImageSource { get; set; }
+
     }
 }
