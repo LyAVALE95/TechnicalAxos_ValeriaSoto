@@ -9,6 +9,6 @@ namespace TechnicalAxos_ValeriaSoto.Models
     public class Picture
     {
         public string url { get; set; } = string.Empty;
-        public ImageSource ImageSource { get; set; } 
+        public ImageSource ImageSource { get; set; } = ImageSource.FromFile("empty_image.png");
     }
 }

@@ -17,7 +17,7 @@ namespace TechnicalAxos_ValeriaSoto.Services
         #region Properties
         private readonly HttpClient _httpClient = new HttpClient();
         private Lazy<Task<IEnumerable<Country>>> _lazyCountries;
-        private static string URLBase => "https://restcountries.com/v3.1/all?fields=name";
+        private static string URLBase => "https://restcountries.com/v3.1/all?fields=name,flags";
         #endregion
 
         #region Methods

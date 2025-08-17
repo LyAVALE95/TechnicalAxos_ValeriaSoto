@@ -7,7 +7,7 @@
     <VerticalStackLayout Padding="20" Spacing="20" BackgroundColor="DarkSlateBlue">
         <Label 
         FontSize="Large"
-        Text="Picture Exercise"
+        Text="Countries Exercise"
         VerticalOptions="Center" 
         HorizontalOptions="Center" />
 
@@ -21,10 +21,12 @@
                 <DataTemplate>
                     <Grid Padding="8">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <VerticalStackLayout Grid.Column="0" Spacing="2">
-                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Image Grid.Column="0" Source="{Binding Picture}"  HeightRequest="60" WidthRequest="80" Aspect="AspectFill"/>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" />
                             <Label Text="{Binding Official}" />
                         </VerticalStackLayout>
                     </Grid>

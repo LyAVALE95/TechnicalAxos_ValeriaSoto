@@ -16,13 +16,17 @@ namespace TechnicalAxos_ValeriaSoto.ViewModels
         public ICommand IPictureCommand { get; }
         #endregion
 
-        public PictureViewModel(INetworkService networkService, IPicturePickerService pictureService)
-            : base(networkService)
+        public PictureViewModel(INetworkService networkService, IPicturePickerService pictureService, IAppInfoService appInfoService)
+            : base(networkService, appInfoService)
         {
-            this._picturePickerService = pictureService;
-            ImageSource = ImageSource.FromUri(new Uri("https://random.dog/af70ad75-24af-4518-bf03-fec4a997004c.jpg"));
-
+            this._picturePickerService = pictureService;            
             IPictureCommand = new Command(async () => await PickImageAsync());
+            ImageSource = ImageSource.FromFile("empty_image");
+        }
+
+        public async Task LoadPreviewPicture()
+        {
+            ImageSource = ImageSource.FromUri(new Uri("https://random.dog/af70ad75-24af-4518-bf03-fec4a997004c.jpg"));
         }
 
         #region Properties

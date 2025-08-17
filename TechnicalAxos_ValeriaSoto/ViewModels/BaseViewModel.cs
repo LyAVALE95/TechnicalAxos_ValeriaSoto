@@ -11,15 +11,16 @@ namespace TechnicalAxos_ValeriaSoto.ViewModels
 {
     public class BaseViewModel:INotifyPropertyChanged
     {
-        public BaseViewModel(INetworkService networkService)
+        public BaseViewModel(INetworkService networkService, IAppInfoService appInfoService)
         {
             _networkService = networkService;
-            
+
             /*
              * This Base Class is useful to apply the Network and PackageName Configuration over other classes
                 Link the Action of Connectivity Changed and PackageName [One Time Binding]
              */
-            PackageName = Microsoft.Maui.ApplicationModel.AppInfo.PackageName;
+            PackageName = appInfoService.PackageName;
+                //Microsoft.Maui.ApplicationModel.AppInfo.PackageName;
             _networkService.ConnectivityChanged += OnConnectivityChanged;
             IsConnected = _networkService.IsConnected;
         }

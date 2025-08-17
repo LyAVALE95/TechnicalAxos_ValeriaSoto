@@ -4,9 +4,17 @@ namespace TechnicalAxos_ValeriaSoto.Views;
 
 public partial class CountriesPage : ContentPage
 {
-	public CountriesPage(CountryViewModel cvm)
+    CountryViewModel _cvm;
+
+    public CountriesPage(CountryViewModel cvm)
 	{
 		InitializeComponent();
-		BindingContext = cvm;
-	}
+        _cvm = cvm;
+        BindingContext = cvm;        
+    }
+    protected override async void OnAppearing()
+    {
+        await _cvm.LoadCountries();
+        base.OnAppearing();
+    }   
 }

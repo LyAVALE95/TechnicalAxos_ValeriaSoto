@@ -18,15 +18,13 @@ namespace TechnicalAxos_ValeriaSoto.ViewModels
         public ICommand LoadCountriesCommand { get; }
         #endregion
 
-        public CountryViewModel(INetworkService networkService, ICountryService countryService)
-            : base(networkService)
+        public CountryViewModel(INetworkService networkService, ICountryService countryService, IAppInfoService appInfoService)
+            : base(networkService, appInfoService)
         {
-            _IcountryService = countryService;
-            //LoadCountriesCommand = new Command(async () => await LoadAsync());
+            _IcountryService = countryService;            
             Countries = new ObservableCollection<CountryListItem>() { new CountryListItem() { Name = "Please Wait to response..." } };
-            LoadCountries();
-        }
-        async Task LoadCountries()
+        }       
+        public async Task LoadCountries()
         {
             await Task.Run(async () => { await LoadAsync(); });
         }
@@ -39,7 +37,7 @@ namespace TechnicalAxos_ValeriaSoto.ViewModels
             var list = await _IcountryService.GetCountriesAll();
             Countries.Clear();
             foreach (var c in list.OrderBy(c => c.name.official))
-                Countries.Add(new CountryListItem() { Name = c.name.common, Official = c.name.official });            
+                Countries.Add(new CountryListItem() { Name = c.name.common, Official = c.name.official, Picture = c.flags.png!=string.Empty? ImageSource.FromUri(new Uri(c.flags.png)) : ImageSource.FromFile("empty_image.png") });            
         }
         #endregion
     }
